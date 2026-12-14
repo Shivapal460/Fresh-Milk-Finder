@@ -16,7 +16,10 @@ const emptyForm = {
   price_per_litre: '',
   milking_time: 'morning',
   home_delivery: false,
+  phone: '',
 }
+
+const PHONE_PATTERN = /^\+?[0-9]{10,13}$/
 
 const fieldClass = 'w-full rounded-xl border border-line bg-white px-3.5 py-2.5 text-base'
 
@@ -50,6 +53,11 @@ export default function VendorForm() {
       setError("Set the dairy's location first.")
       return
     }
+    const phone = form.phone.replace(/[\s-]/g, '')
+    if (phone && !PHONE_PATTERN.test(phone)) {
+      setError('Enter a valid phone number: 10 digits, with or without +91.')
+      return
+    }
     setSaving(true)
     try {
       const res = await fetch(`${API}/vendors/`, {
@@ -60,6 +68,7 @@ export default function VendorForm() {
           latitude: Number(form.latitude),
           longitude: Number(form.longitude),
           price_per_litre: Number(form.price_per_litre),
+          phone: phone || null,
         }),
       })
       if (!res.ok) throw new Error('Request failed')
@@ -150,6 +159,26 @@ export default function VendorForm() {
               <option value="morning and evening">Morning and evening</option>
             </select>
           </div>
+        </div>
+
+        <div>
+          <label htmlFor="dairy-phone" className="mb-1.5 block text-sm font-semibold">
+            Business phone (optional)
+          </label>
+          <input
+            id="dairy-phone"
+            type="tel"
+            inputMode="tel"
+            autoComplete="off"
+            placeholder="9876543210"
+            value={form.phone}
+            onChange={(e) => update('phone', e.target.value)}
+            className={fieldClass}
+          />
+          <p className="mt-1.5 text-sm text-muted">
+            Shown publicly on the dairy card with Call and WhatsApp buttons. Use a business
+            number, not a private one.
+          </p>
         </div>
 
         <div className="rounded-xl border border-line bg-meadow p-4">

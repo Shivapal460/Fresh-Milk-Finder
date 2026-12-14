@@ -11,6 +11,7 @@ class VendorBase(BaseModel):
     price_per_litre: float = Field(gt=0)
     milking_time: str | None = None  # morning / evening
     home_delivery: bool = False
+    phone: str | None = Field(default=None, pattern=r"^\+?[0-9]{10,13}$")
 
 
 class VendorCreate(VendorBase):

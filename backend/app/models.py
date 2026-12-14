@@ -15,6 +15,7 @@ class Vendor(Base):
     price_per_litre = Column(Float, nullable=False)
     milking_time = Column(String)  # morning / evening
     home_delivery = Column(Boolean, default=False)
+    phone = Column(String)
 
     reviews = relationship("Review", back_populates="vendor")
 

@@ -26,6 +26,12 @@ function formatDistance(km) {
   return km < 1 ? `${Math.round(km * 1000)} m` : `${km.toFixed(1)} km`
 }
 
+function whatsappLink(phone) {
+  const digits = phone.replace(/\D/g, '')
+  const number = digits.length === 10 ? `91${digits}` : digits
+  return `https://wa.me/${number}`
+}
+
 function Bottle() {
   return (
     <svg viewBox="0 0 120 200" className="hidden h-40 shrink-0 md:block" aria-hidden="true">
@@ -298,6 +304,25 @@ export default function App() {
                           <dd className="font-semibold">{v.home_delivery ? 'Home delivery' : 'Pick-up only'}</dd>
                         </div>
                       </dl>
+
+                      {v.phone && (
+                        <div className="mt-4 flex flex-wrap gap-2">
+                          <a
+                            href={`tel:${v.phone}`}
+                            className="rounded-full border border-line px-4 py-1.5 text-sm font-semibold text-pasture hover:bg-meadow"
+                          >
+                            Call
+                          </a>
+                          <a
+                            href={whatsappLink(v.phone)}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="rounded-full border border-line px-4 py-1.5 text-sm font-semibold text-pasture hover:bg-meadow"
+                          >
+                            WhatsApp
+                          </a>
+                        </div>
+                      )}
 
                       <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-4">
                         <div className="flex items-center gap-2 text-sm">
